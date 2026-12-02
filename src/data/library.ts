@@ -151,6 +151,14 @@ export const songs: SongItem[] = [
 
 export const bookmarks: BookmarkItem[] = [
   {
+    title: "The AI Engineering Loop",
+    url: "https://langfuse.com/academy/ai-engineering-loop",
+  },
+  {
+    title: "The KV Cache, and Why Decode Is Memory-Bound",
+    url: "https://bearbearyu1223.github.io/posts/llm-architectures-kv-cache/",
+  },
+  {
     title: "AI Evals: Everything You Need to Know",
     url: "https://hamel.dev/blog/posts/evals-faq",
   },
