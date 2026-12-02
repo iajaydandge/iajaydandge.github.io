@@ -15,25 +15,6 @@ Building software, exploring ideas, writing, and curating things of interest. De
 - **Analytics**: Google Analytics 4 (`G-3V3L4N4VS7`)
 - **Syntax Highlighting**: Shiki (`github-light` / `github-dark`)
 
-## AI-Agent Readiness (100/100)
-
-Engineered for full machine readability and agent autonomy:
-
-- **Edge Content Negotiation**: Sends paired Markdown when requested via `Accept: text/markdown` or CLI user agents.
-- **1:1 Markdown Route Pairing**: Every public route has a clean `.md` representation (`/index.md`, `/writing.md`, `/library.md`, `/about.md`, `/contact.md`, `/privacy.md`, `/blog/[slug].md`).
-- **Discovery Headers (RFC 8288)**: Responses include `Link: </llms.txt>; rel="describedby"` and `<link rel="describedby" href="/llms.txt" />`.
-- **AI Content Signals**: Modern crawler signals configured in `/robots.txt`:
-  ```text
-  Content-Signal: search=yes, ai-input=yes, ai-train=no
-  ```
-- **Bot-Aware 404s**: Intercepts missing routes and returns structured Markdown recovery links.
-
-## Features
-
-- **Retro Cursor Pets**: Nostalgic desktop companions (Oneko cat, Oinu dog, or Ousagi rabbit) randomly chosen on load, running on pure client-side DOM animations with zero React or virtual DOM overhead. Non-blocking (`pointer-events: none`) with natural 1–2 minute sleep/wake cycles.
-- **Curated Library**: Curated collection of books, anime, songs, and bookmarks.
-- **Full Static Export**: 100% build-time pre-rendered HTML and Markdown with sub-second page loads.
-
 ## Development
 
 ```bash
