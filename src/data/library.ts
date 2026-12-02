@@ -124,6 +124,11 @@ export const books: BookItem[] = [
     url: "https://www.goodreads.com/book/show/214151742-kagurabachi-vol-2",
     author: "Takeru Hokazono",
   },
+  {
+    title: "Kagurabachi, Vol. 3",
+    url: "https://www.goodreads.com/book/show/220161041-kagurabachi-vol-3",
+    author: "Takeru Hokazono",
+  },
 ];
 
 export const songs: SongItem[] = [
@@ -150,6 +155,14 @@ export const songs: SongItem[] = [
 ];
 
 export const bookmarks: BookmarkItem[] = [
+  {
+    title: "AI Skills for UI by Emil Kowalski",
+    url: "https://aiforui.dev/skills",
+  },
+  {
+    title: "Designing with AI — Agenti-quette",
+    url: "https://www.agentiquette.dev/designing",
+  },
   {
     title: "The AI Engineering Loop",
     url: "https://langfuse.com/academy/ai-engineering-loop",
