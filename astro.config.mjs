@@ -8,6 +8,28 @@ import { defineConfig } from "astro/config";
 import mdx from "@astrojs/mdx";
 import tailwindcss from "@tailwindcss/vite";
 
+function rehypeTableWrap() {
+  return (tree) => {
+    function iterate(node) {
+      if (!node || !node.children) return;
+      for (let i = 0; i < node.children.length; i++) {
+        const child = node.children[i];
+        if (child.type === "element" && child.tagName === "table") {
+          node.children[i] = {
+            type: "element",
+            tagName: "div",
+            properties: { className: ["overflow-x-auto", "my-6"] },
+            children: [child],
+          };
+        } else {
+          iterate(child);
+        }
+      }
+    }
+    iterate(tree);
+  };
+}
+
 const site = process.env.SITE_URL || "https://ajaydandge.dev";
 
 export default defineConfig({
@@ -15,6 +37,7 @@ export default defineConfig({
   output: "static",
   integrations: [mdx()],
   markdown: {
+    rehypePlugins: [rehypeTableWrap],
     shikiConfig: {
       themes: {
         light: "github-light",
