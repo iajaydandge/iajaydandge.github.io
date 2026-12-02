@@ -19,6 +19,8 @@ Engineering blog and digital corner of Ajay Dandge.
 - `bun run dev` — Start local development server at `http://localhost:4321`
 - `bun run build` — Build production static export (always verify before concluding work)
 - `bun run preview` — Preview built `dist/` locally
+- `bun scripts/gsc.ts --help` — Google Search Console CLI (sites, sitemaps, URL inspection/audit, search analytics; requires runtime `--key <path>`)
+- `bun scripts/ga.ts --help` — Google Analytics 4 CLI (properties, summary, reports, realtime; requires runtime `--key <path>`)
 
 ## Architecture & Structure
 
@@ -29,6 +31,7 @@ Engineering blog and digital corner of Ajay Dandge.
 - `src/layouts/` — Base layout with metadata, canonical URLs, and RFC 8288 discovery links (`src/layouts/layout.astro`)
 - `functions/_middleware.ts` — Cloudflare Pages edge middleware (Content negotiation `Accept: text/markdown`, RFC 8288 Link headers, agent 404s)
 - `public/_headers` — Cloudflare Pages security, MIME type, and caching headers
+- `scripts/` — Local Google API CLI scripts (`google-auth.ts`, `gsc.ts`, `ga.ts`) for Search Console and GA4 (keys passed at runtime via `--key`, never committed)
 
 ## Work Protocol & Decision Making
 
