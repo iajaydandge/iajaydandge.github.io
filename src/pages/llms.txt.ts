@@ -47,7 +47,7 @@ export async function GET() {
     `- [Writing](/writing.md): Things I've written, ideas I've explored, and thoughts I've put into words`,
     `- [Library](/library.md): Things I watch, read, listen to, and use — anime, books, music, bookmarks, and fonts`,
     `- [About](/about.md): Background, things I've made, and connect links`,
-    `- [Contact](/contact.md): Direct email, links, time zone, and security disclosure`,
+    `- [Contact](/contact.md): Direct email, time zone, and security disclosure`,
     `- [Privacy](/privacy.md): Privacy policy, analytics disclosure, cookies, and data practices`,
     ``,
     `## Projects & tools`,
