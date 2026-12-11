@@ -129,6 +129,11 @@ export const books: BookItem[] = [
     url: "https://www.goodreads.com/book/show/220161041-kagurabachi-vol-3",
     author: "Takeru Hokazono",
   },
+  {
+    title: "Kagurabachi, Vol. 4",
+    url: "https://www.goodreads.com/book/show/220161272-kagurabachi-vol-4",
+    author: "Takeru Hokazono",
+  },
 ];
 
 export const songs: SongItem[] = [
