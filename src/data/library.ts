@@ -38,6 +38,10 @@ export const anime: AnimeItem[] = [
     url: "https://myanimelist.net/anime/20/Naruto",
   },
   {
+    title: "Naruto: Shippuden",
+    url: "https://myanimelist.net/anime/1735/Naruto__Shippuuden",
+  },
+  {
     title: "Attack on Titan",
     url: "https://myanimelist.net/anime/16498/Shingeki_no_Kyojin",
   },
@@ -60,6 +64,138 @@ export const anime: AnimeItem[] = [
   {
     title: "Demon Slayer",
     url: "https://myanimelist.net/anime/38000/Kimetsu_no_Yaiba",
+  },
+  {
+    title: "Hell's Paradise",
+    url: "https://myanimelist.net/anime/46569/Jigokuraku",
+  },
+  {
+    title: "Kaiju No. 8",
+    url: "https://myanimelist.net/anime/52588/Kaijuu_8-gou",
+  },
+  {
+    title: "Chainsaw Man",
+    url: "https://myanimelist.net/anime/44511/Chainsaw_Man",
+  },
+  {
+    title: "Solo Leveling",
+    url: "https://myanimelist.net/anime/52299/Ore_dake_Level_Up_na_Ken",
+  },
+  {
+    title: "Classroom of the Elite",
+    url: "https://myanimelist.net/anime/35507/Youkoso_Jitsuryoku_Shijou_Shugi_no_Kyoushitsu_e_TV",
+  },
+  {
+    title: "Bleach: Thousand-Year Blood War",
+    url: "https://myanimelist.net/anime/41467/Bleach__Sennen_Kessen-hen",
+  },
+  {
+    title: "Tokyo Ghoul",
+    url: "https://myanimelist.net/anime/22319/Tokyo_Ghoul",
+  },
+  {
+    title: "Dororo",
+    url: "https://myanimelist.net/anime/37520/Dororo",
+  },
+  {
+    title: "Blue Lock",
+    url: "https://myanimelist.net/anime/49596/Blue_Lock",
+  },
+  {
+    title: "Haikyu!!",
+    url: "https://myanimelist.net/anime/20583/Haikyuu",
+  },
+  {
+    title: "Wind Breaker",
+    url: "https://myanimelist.net/anime/54900/Wind_Breaker",
+  },
+  {
+    title: "Spy x Family",
+    url: "https://myanimelist.net/anime/50265/Spy_x_Family",
+  },
+  {
+    title: "Your Name",
+    url: "https://myanimelist.net/anime/32281/Kimi_no_Na_wa",
+  },
+  {
+    title: "A Silent Voice",
+    url: "https://myanimelist.net/anime/28851/Koe_no_Katachi",
+  },
+  {
+    title: "I Want to Eat Your Pancreas",
+    url: "https://myanimelist.net/anime/36098/Kimi_no_Suizou_wo_Tabetai",
+  },
+  {
+    title: "Suzume",
+    url: "https://myanimelist.net/anime/50594/Suzume_no_Tojimari",
+  },
+  {
+    title: "Weathering with You",
+    url: "https://myanimelist.net/anime/38826/Tenki_no_Ko",
+  },
+  {
+    title: "The Garden of Words",
+    url: "https://myanimelist.net/anime/16782/Kotonoha_no_Niwa",
+  },
+  {
+    title: "5 Centimeters per Second",
+    url: "https://myanimelist.net/anime/1689/Byousoku_5_Centimeter",
+  },
+  {
+    title: "Josee, the Tiger and the Fish",
+    url: "https://myanimelist.net/anime/40787/Josee_to_Tora_to_Sakana-tachi",
+  },
+  {
+    title: "Tokyo Revengers",
+    url: "https://myanimelist.net/anime/42249/Tokyo_Revengers",
+  },
+  {
+    title: "Horimiya",
+    url: "https://myanimelist.net/anime/42897/Horimiya",
+  },
+  {
+    title: "Howl's Moving Castle",
+    url: "https://myanimelist.net/anime/431/Howl_no_Ugoku_Shiro",
+  },
+  {
+    title: "Patema Inverted",
+    url: "https://myanimelist.net/anime/12477/Sakasama_no_Patema",
+  },
+  {
+    title: "My Dress-Up Darling",
+    url: "https://myanimelist.net/anime/48736/Sono_Bisque_Doll_wa_Koi_wo_Suru",
+  },
+  {
+    title: "Mashle: Magic and Muscles",
+    url: "https://myanimelist.net/anime/52211/Mashle",
+  },
+  {
+    title: "Kaguya-sama: Love Is War",
+    url: "https://myanimelist.net/anime/37999/Kaguya-sama_wa_Kokurasetai__Tensai-tachi_no_Renai_Zunousen",
+  },
+  {
+    title: "The Eminence in Shadow",
+    url: "https://myanimelist.net/anime/48316/Kage_no_Jitsuryokusha_ni_Naritakute",
+  },
+  {
+    title: "Summer Time Rendering",
+    url: "https://myanimelist.net/anime/47194/Summertime_Render",
+  },
+  {
+    title: "Fruits Basket",
+    url: "https://myanimelist.net/anime/38680/Fruits_Basket_1st_Season",
+  },
+  {
+    title: "To Me, The One Who Loved You",
+    url: "https://myanimelist.net/anime/49835/Kimi_wo_Aishita_Hitori_no_Boku_e",
+  },
+  {
+    title: "To Every You I've Loved Before",
+    url: "https://myanimelist.net/anime/49834/Boku_ga_Aishita_Subete_no_Kimi_e",
+  },
+  {
+    title: "Kimi ni Todoke: From Me to You",
+    url: "https://myanimelist.net/anime/6045/Kimi_ni_Todoke",
   },
 ];
 
@@ -187,6 +323,10 @@ export const bookmarks: BookmarkItem[] = [
   {
     title: "Textures - Tactile image filters",
     url: "https://texture.fayaz.workers.dev",
+  },
+  {
+    title: "Database Scaling — PlanetScale",
+    url: "https://planetscale.com/learn/courses/database-scaling",
   },
 ];
 
