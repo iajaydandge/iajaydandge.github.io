@@ -82,8 +82,14 @@ const featuredProjects = [
   title="Ajay Dandge — Software & AI Engineer"
   dateModified={isoLatestDate}
 >
+  <link
+    rel="me"
+    href="https://portfolios.here/ajay-dandge"
+    slot="head"
+  />
   <script
     type="application/ld+json"
+    slot="head"
     is:inline
     set:html={JSON.stringify({
       "@context": "https://schema.org",

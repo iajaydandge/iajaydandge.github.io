@@ -41,6 +41,7 @@ const isoModifiedAt = new Date(post.data.updatedAt || post.data.publishedAt).toI
 >
   <script
     type="application/ld+json"
+    slot="head"
     is:inline
     set:html={JSON.stringify({
       "@context": "https://schema.org",
