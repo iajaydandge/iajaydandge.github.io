@@ -1,0 +1,26 @@
+---
+/**
+ * Visual books showcase route paired with /books.md.
+ *
+ * @see https://docs.astro.build/en/basics/astro-pages/
+ */
+import ThemedLibraryLayout from "@/layouts/themed-library-layout.astro";
+import PosterCardGrid from "@/components/poster-card-grid.astro";
+import { books } from "@/data/library";
+
+const cards = books.map((item) => ({
+  title: item.title,
+  url: item.url,
+  cover: item.cover,
+  metaLabel: "Author",
+  metaValue: item.author,
+}));
+---
+
+<ThemedLibraryLayout
+  title="Books — Ajay Dandge"
+  description="Books and manga volumes I've read."
+>
+  <h1 class="sr-only">Books</h1>
+  <PosterCardGrid items={cards} labelPrefix="BOOK" ctaLabel="GOODREADS" />
+</ThemedLibraryLayout>

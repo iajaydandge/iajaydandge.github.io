@@ -1,0 +1,147 @@
+/*
+ * Isolated stylesheet for the /animes and /books showcase routes.
+ * Keeps fonts, dot grid, sharp geometry, and stepped motion scoped away from
+ * the main site's monochrome Geist stylesheet.
+ *
+ * @see https://docs.astro.build/en/guides/fonts/#using-fontsource
+ * @see https://tailwindcss.com/docs/styling-with-utility-classes
+ * @see https://juandinella.com/experiments/personas (visual design reference by Juan Di Nella)
+ */
+@import "@fontsource/space-grotesk/400.css";
+@import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/space-mono/400.css";
+@import "@fontsource/space-mono/700.css";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #f7f0e8;
+    background-image: radial-gradient(#ff3d6b 1.3px, transparent 1.3px);
+    background-size: 22px 22px;
+    color: #111111;
+    font-family: var(--font-sans);
+    font-size: 14px;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: transparent;
+    color: #111111;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ff3d6b;
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00b4d8;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: #ff3d6b transparent;
+  }
+}
+
+.lib-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border: 2px solid #111111;
+  border-radius: 0;
+  box-shadow: 6px 6px 0 #00b4d8;
+  transition-property: background-color, box-shadow, transform;
+  transition-duration: 150ms;
+  transition-timing-function: steps(4, end);
+}
+
+.lib-card:hover,
+.lib-card:focus-within {
+  background-color: #ffd600;
+  box-shadow: 6px 6px 0 #ff3d6b;
+  transform: translate(-2px, -2px);
+}
+
+.lib-card-corner {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  z-index: 10;
+  width: 18px;
+  height: 18px;
+  background-color: #ffd600;
+  border: 2px solid #111111;
+  border-radius: 0;
+  transition-property: background-color;
+  transition-duration: 150ms;
+  transition-timing-function: steps(4, end);
+}
+
+.lib-card:hover .lib-card-corner,
+.lib-card:focus-within .lib-card-corner {
+  background-color: #00b4d8;
+}
+
+.lib-poster-frame {
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  overflow: hidden;
+  border: 2px solid #111111;
+  border-radius: 0;
+  background-color: #111111;
+}
+
+.lib-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 12px;
+  background-color: #ff3d6b;
+  color: #111111;
+  border: 2px solid #111111;
+  border-radius: 0;
+  box-shadow: 3px 3px 0 #111111;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition-property: background-color, color, transform, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: steps(4, end);
+}
+
+.lib-card:hover .lib-cta,
+.lib-cta:hover,
+.lib-cta:focus-visible {
+  background-color: #00b4d8;
+  color: #111111;
+}
+
+.lib-cta:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #111111;
+}

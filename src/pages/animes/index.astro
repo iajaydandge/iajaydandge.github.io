@@ -1,0 +1,24 @@
+---
+/**
+ * Visual anime showcase route paired with /animes.md.
+ *
+ * @see https://docs.astro.build/en/basics/astro-pages/
+ */
+import ThemedLibraryLayout from "@/layouts/themed-library-layout.astro";
+import PosterCardGrid from "@/components/poster-card-grid.astro";
+import { anime } from "@/data/library";
+
+const cards = anime.map((item) => ({
+  title: item.title,
+  url: item.url,
+  cover: item.cover,
+}));
+---
+
+<ThemedLibraryLayout
+  title="Animes — Ajay Dandge"
+  description="Anime series and animated films I've watched."
+>
+  <h1 class="sr-only">Animes</h1>
+  <PosterCardGrid items={cards} labelPrefix="ANIME" ctaLabel="MYANIMELIST" />
+</ThemedLibraryLayout>

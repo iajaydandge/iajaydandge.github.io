@@ -1,0 +1,77 @@
+---
+/**
+ * Isolated base layout for the /animes and /books showcase routes.
+ *
+ * @see https://docs.astro.build/en/basics/layouts/
+ * @see https://docs.astro.build/en/guides/styling/#import-a-local-stylesheet
+ * @see https://juandinella.com/experiments/personas (visual design reference by Juan Di Nella)
+ */
+import "@/styles/themed-library.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="describedby" href="/llms.txt" />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={new URL("/og/home.png", Astro.site)} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL("/og/home.png", Astro.site)} />
+
+    <!-- Google tag (gtag.js) -->
+    <script
+      is:inline
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-3V3L4N4VS7"
+    ></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-3V3L4N4VS7");
+    </script>
+  </head>
+  <body>
+    <main class="max-w-[1160px] mx-auto px-5 md:px-10 pt-10 md:pt-12 pb-14">
+      <slot />
+    </main>
+    <footer class="max-w-[1160px] mx-auto px-5 md:px-10 pb-8">
+      <p class="m-0">
+        <a
+          href="https://juandinella.com/experiments/personas"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block -mx-1.5 px-1.5 py-0.5 font-mono text-[11px] tracking-[0.04em] uppercase text-[#111111] no-underline hover:bg-[#ffd600] hover:text-[#111111] transition-colors duration-150 ease-[steps(4,end)]"
+        >
+          memphis design reference —{" "}
+          <span class="underline decoration-[1.5px] underline-offset-4">
+            juandinella.com/experiments/personas
+          </span>
+        </a>
+      </p>
+    </footer>
+  </body>
+</html>

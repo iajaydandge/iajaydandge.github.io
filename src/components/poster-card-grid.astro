@@ -1,0 +1,86 @@
+---
+/**
+ * Portrait poster/cover card grid for the /animes and /books pages.
+ * Strictly uses sharp rectangular geometry (border-radius: 0) with 2:3 cover frames.
+ *
+ * @see https://docs.astro.build/en/basics/astro-components/
+ * @see https://lucide.dev/guide/packages/lucide-astro
+ * @see https://juandinella.com/experiments/personas (visual design reference by Juan Di Nella)
+ */
+import { ArrowUpRight } from "lucide-astro";
+
+export interface ShowcaseCardItem {
+  title: string;
+  url: string;
+  cover?: string;
+  metaLabel?: string;
+  metaValue?: string;
+}
+
+interface Props {
+  items: ShowcaseCardItem[];
+  labelPrefix: string;
+  ctaLabel: string;
+}
+
+const { items, labelPrefix, ctaLabel } = Astro.props;
+---
+
+<section
+  class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-7"
+  aria-label={`${labelPrefix} collection`}
+>
+  {
+    items.map((item, index) => {
+      const code = String(index + 1).padStart(2, "0");
+      return (
+        <article class="lib-card p-[14px]">
+          <span aria-hidden="true" class="lib-card-corner" />
+
+          <div class="lib-poster-frame">
+            {item.cover && (
+              <img
+                src={item.cover}
+                alt={`${item.title} cover`}
+                loading={index < 8 ? "eager" : "lazy"}
+                decoding="async"
+                class="block size-full object-cover object-center"
+              />
+            )}
+          </div>
+
+          <div class="font-mono text-[11px] font-bold tracking-[0.1em] uppercase text-[#7b2fbe] mt-3.5">
+            {labelPrefix} № {code}
+          </div>
+
+          <h2 class="text-[20px] font-bold leading-[1.15] tracking-[-0.02em] text-[#111111] mt-1.5 mb-3">
+            {item.title}
+          </h2>
+
+          <div class="mt-auto">
+            {item.metaLabel && item.metaValue ? (
+              <dl class="border-t-[1.5px] border-[#111111] pt-2.5 pb-3.5 m-0 font-mono text-[12px] leading-[1.6]">
+                <div class="flex gap-3">
+                  <dt class="w-[62px] shrink-0 text-[#555555]">{item.metaLabel}</dt>
+                  <dd class="m-0 font-bold text-[#111111] truncate">{item.metaValue}</dd>
+                </div>
+              </dl>
+            ) : (
+              <div class="pt-2" />
+            )}
+
+            <a
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="lib-cta gap-1.5"
+            >
+              <span>{ctaLabel}</span>
+              <ArrowUpRight class="size-3.5 shrink-0 stroke-[2.25]" aria-hidden="true" />
+            </a>
+          </div>
+        </article>
+      );
+    })
+  }
+</section>
