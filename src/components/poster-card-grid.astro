@@ -42,7 +42,7 @@ const { items, labelPrefix, ctaLabel } = Astro.props;
               <img
                 src={item.cover}
                 alt={`${item.title} cover`}
-                loading={index < 8 ? "eager" : "lazy"}
+                loading="lazy"
                 decoding="async"
                 class="block size-full object-cover object-center"
               />
