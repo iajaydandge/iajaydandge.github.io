@@ -145,3 +145,41 @@
   transform: translate(2px, 2px);
   box-shadow: 1px 1px 0 #111111;
 }
+
+@keyframes lib-float-a {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(14px, -22px, 0) rotate(18deg);
+  }
+}
+
+@keyframes lib-float-b {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(-16px, 20px, 0) rotate(-20deg);
+  }
+}
+
+.lib-bg-shape {
+  position: absolute;
+  will-change: transform;
+}
+
+.lib-float-a {
+  animation: lib-float-a 6s ease-in-out infinite alternate;
+}
+
+.lib-float-b {
+  animation: lib-float-b 7.5s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lib-float-a,
+  .lib-float-b {
+    animation: none;
+  }
+}

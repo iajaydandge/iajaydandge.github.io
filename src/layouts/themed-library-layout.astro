@@ -55,10 +55,93 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     </script>
   </head>
   <body>
-    <main class="max-w-[1160px] mx-auto px-5 md:px-10 pt-10 md:pt-12 pb-14">
+    <div
+      aria-hidden="true"
+      class="fixed inset-0 overflow-hidden pointer-events-none z-0"
+    >
+      <svg
+        class="lib-bg-shape lib-float-a top-[8%] left-[4%] w-7 h-7 opacity-20"
+        viewBox="0 0 28 28"
+        fill="none"
+      >
+        <circle cx="14" cy="14" r="12" fill="#ff3d6b" />
+      </svg>
+
+      <svg
+        class="lib-bg-shape lib-float-b top-[14%] right-[7%] w-5 h-5 opacity-25"
+        viewBox="0 0 20 20"
+        fill="none"
+      >
+        <rect
+          x="3"
+          y="3"
+          width="14"
+          height="14"
+          transform="rotate(14 10 10)"
+          fill="#ffd600"
+        />
+      </svg>
+
+      <svg
+        class="lib-bg-shape lib-float-b top-[44%] left-[2.5%] w-5 h-5 opacity-20"
+        viewBox="0 0 20 20"
+        fill="none"
+      >
+        <polygon points="17,3 3,11 15,18" fill="#ff3d6b" />
+      </svg>
+
+      <svg
+        class="lib-bg-shape lib-float-a top-[39%] right-[3.5%] w-4 h-4 opacity-25"
+        viewBox="0 0 16 16"
+        fill="none"
+      >
+        <circle cx="8" cy="8" r="6" fill="#ffd600" />
+      </svg>
+
+      <svg
+        class="lib-bg-shape lib-float-b top-[68%] right-[5%] w-6 h-6 opacity-25"
+        viewBox="0 0 24 24"
+        fill="none"
+      >
+        <polygon points="20,4 3,12 18,21" fill="#7b2fbe" />
+      </svg>
+
+      <svg
+        class="lib-bg-shape lib-float-a bottom-[12%] left-[6%] w-5 h-5 opacity-22"
+        viewBox="0 0 20 20"
+        fill="none"
+      >
+        <rect
+          x="4"
+          y="4"
+          width="12"
+          height="12"
+          transform="rotate(-12 10 10)"
+          fill="#00b4d8"
+        />
+      </svg>
+
+      <svg
+        class="lib-bg-shape lib-float-b bottom-[18%] left-[32%] w-4 h-4 opacity-18"
+        viewBox="0 0 16 16"
+        fill="none"
+      >
+        <circle cx="8" cy="8" r="6" fill="#7b2fbe" />
+      </svg>
+
+      <svg
+        class="lib-bg-shape lib-float-a bottom-[9%] right-[22%] w-5 h-5 opacity-20"
+        viewBox="0 0 20 20"
+        fill="none"
+      >
+        <polygon points="10,2 19,17 2,16" fill="#ff3d6b" />
+      </svg>
+    </div>
+
+    <main class="relative z-10 max-w-[1160px] mx-auto px-5 md:px-10 pt-10 md:pt-12 pb-14">
       <slot />
     </main>
-    <footer class="max-w-[1160px] mx-auto px-5 md:px-10 pb-8">
+    <footer class="relative z-10 max-w-[1160px] mx-auto px-5 md:px-10 pb-8">
       <p class="m-0">
         <a
           href="https://juandinella.com/experiments/personas"
