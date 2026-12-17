@@ -12,7 +12,7 @@ export const GET: APIRoute = () => {
   const lines = [
     `# Animes`,
     ``,
-    `Anime series and animated films I've watched.`,
+    `Anime I've watched.`,
     ``,
     ...anime.map((item, index) => `${index + 1}. [${item.title}](${item.url})`),
     ``,

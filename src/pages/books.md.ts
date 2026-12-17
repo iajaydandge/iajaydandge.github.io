@@ -12,7 +12,7 @@ export const GET: APIRoute = () => {
   const lines = [
     `# Books`,
     ``,
-    `Books and manga volumes I've read.`,
+    `Books I've read.`,
     ``,
     ...books.map(
       (item, index) => `${index + 1}. [${item.title}](${item.url}) — ${item.author}`
