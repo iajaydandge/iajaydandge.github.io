@@ -5,6 +5,7 @@
 
 import { getCollection, render } from "astro:content";
 import Layout from "@/layouts/layout.astro";
+import ColorMixer from "@/components/color-mixer.astro";
 import { formatDate } from "@/utils/date";
 
 export async function getStaticPaths() {
@@ -110,5 +111,6 @@ const isoModifiedAt = new Date(post.data.updatedAt || post.data.publishedAt).toI
     >
       <Content />
     </div>
+    {slug === "hue-tint-shade-tone" && <ColorMixer />}
   </article>
 </Layout>

@@ -1,0 +1,389 @@
+---
+/**
+ * Interactive Hue, Tint, Shade, and Tone mixer for the Hue, Tint, Shade, and Tone note.
+ * Follows the site's card-free monochrome editorial layout with hairline dividers and Geist Mono readouts.
+ *
+ * @see https://docs.astro.build/en/guides/client-side-scripts/
+ * @see https://github.com/iajaydandge/iajaydandge.github.io/blob/main/AGENTS.md
+ */
+
+const ramps = [
+  { key: "tint", label: "Tint", formula: "Hue + White (#ffffff)", steps: [0, 25, 50, 75, 90] },
+  { key: "shade", label: "Shade", formula: "Hue + Black (#000000)", steps: [0, 25, 50, 75, 90] },
+  { key: "tone", label: "Tone", formula: "Hue + Gray (#808080)", steps: [0, 25, 50, 75, 90] },
+] as const;
+---
+
+<section
+  id="color-mixer"
+  aria-label="Interactive Hue, Tint, Shade, and Tone mixer"
+  class="mt-10 pt-8 border-t border-neutral-200 dark:border-neutral-800 space-y-6"
+>
+  <div>
+    <h2 class="text-xl font-medium tracking-tight text-neutral-900 dark:text-neutral-100">
+      Try mixing a color
+    </h2>
+    <p class="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
+      Pick a hue or enter hex, HSL, or RGB, and click any swatch to copy.
+    </p>
+  </div>
+
+  {/* Base color & Hue controls */}
+  <div class="space-y-4 pb-6 border-b border-neutral-200 dark:border-neutral-800">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <label class="relative inline-block w-8 h-8 rounded border border-neutral-300 dark:border-neutral-700 overflow-hidden cursor-pointer shrink-0">
+          <input
+            type="color"
+            id="mixer-color"
+            value="#2563eb"
+            aria-label="Pick base color"
+            class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+          />
+          <span
+            id="mixer-color-swatch"
+            class="block w-full h-full"
+            style="background-color: #2563eb;"
+          ></span>
+        </label>
+
+        <div class="flex items-center gap-2">
+          <label for="mixer-hex" class="text-xs text-neutral-500 dark:text-neutral-400">
+            Base
+          </label>
+          <input
+            type="text"
+            id="mixer-hex"
+            value="#2563eb"
+            maxlength="7"
+            spellcheck="false"
+            autocomplete="off"
+            aria-label="Base hex color"
+            class="w-24 h-8 px-2 text-xs font-mono tabular-nums bg-transparent border border-neutral-200 dark:border-neutral-800 rounded text-neutral-900 dark:text-neutral-100 focus:outline-none focus:border-neutral-500 dark:focus:border-neutral-400"
+          />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 text-xs font-mono tabular-nums text-neutral-500 dark:text-neutral-400">
+        <input
+          type="text"
+          id="mixer-hsl"
+          value="hsl(221deg 83% 53%)"
+          spellcheck="false"
+          autocomplete="off"
+          aria-label="Base HSL color"
+          class="w-44 h-8 px-2 text-xs font-mono tabular-nums bg-transparent border border-neutral-200 dark:border-neutral-800 rounded text-neutral-700 dark:text-neutral-300 focus:outline-none focus:border-neutral-500 dark:focus:border-neutral-400"
+        />
+        <span aria-hidden="true" class="hidden sm:inline text-neutral-400 dark:text-neutral-600">/</span>
+        <input
+          type="text"
+          id="mixer-rgb"
+          value="rgb(37, 99, 235)"
+          spellcheck="false"
+          autocomplete="off"
+          aria-label="Base RGB color"
+          class="w-40 h-8 px-2 text-xs font-mono tabular-nums bg-transparent border border-neutral-200 dark:border-neutral-800 rounded text-neutral-700 dark:text-neutral-300 focus:outline-none focus:border-neutral-500 dark:focus:border-neutral-400"
+        />
+      </div>
+    </div>
+
+    <div class="space-y-1.5">
+      <div class="flex items-center justify-between text-xs font-mono tabular-nums text-neutral-500 dark:text-neutral-400">
+        <label for="mixer-hue">Hue angle</label>
+        <span id="mixer-hue-value">221°</span>
+      </div>
+      <input
+        type="range"
+        id="mixer-hue"
+        min="0"
+        max="360"
+        value="221"
+        aria-label="Hue angle"
+        class="mixer-hue-slider w-full h-2 rounded-full appearance-none cursor-pointer border border-neutral-200 dark:border-neutral-800"
+      />
+    </div>
+
+  </div>
+
+  {/* Stepped Tint / Shade / Tone ramps */}
+  <div class="space-y-6">
+    {ramps.map((ramp) => (
+      <div class="space-y-2.5 pb-5 border-b border-neutral-200 dark:border-neutral-800 last:border-b-0 last:pb-0">
+        <div class="flex items-baseline justify-between text-xs">
+          <span class="font-medium text-neutral-900 dark:text-neutral-100">{ramp.label}</span>
+          <span class="font-mono text-neutral-500 dark:text-neutral-400">{ramp.formula}</span>
+        </div>
+
+        <div class="grid grid-cols-5 gap-2.5">
+          {ramp.steps.map((step) => (
+            <button
+              type="button"
+              data-ramp={ramp.key}
+              data-step={step}
+              class="text-left group cursor-pointer focus:outline-none"
+            >
+              <div
+                data-swatch
+                class="h-12 rounded border border-neutral-200/80 dark:border-neutral-800 transition-transform duration-150 group-hover:-translate-y-0.5"
+              ></div>
+              <div
+                data-hex
+                class="mt-1.5 text-[11px] sm:text-xs font-mono tabular-nums text-neutral-800 dark:text-neutral-200 group-hover:underline underline-offset-4 truncate"
+              ></div>
+              <div
+                data-label
+                class="text-[11px] font-mono tabular-nums text-neutral-400 dark:text-neutral-500"
+              >
+                {step === 0 ? "base" : `+${step}%`}
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .mixer-hue-slider {
+    background: linear-gradient(
+      to right,
+      #ef4444 0%,
+      #eab308 17%,
+      #22c55e 33%,
+      #06b6d4 50%,
+      #3b82f6 67%,
+      #a855f7 83%,
+      #ef4444 100%
+    );
+  }
+  .mixer-hue-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: #ffffff;
+    border: 2px solid #171717;
+    cursor: pointer;
+  }
+  .mixer-hue-slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    background: #ffffff;
+    border: 2px solid #171717;
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  (() => {
+    const root = document.getElementById("color-mixer");
+    if (!root) return;
+
+    type Rgb = [number, number, number];
+    type RampKey = "tint" | "shade" | "tone";
+
+    const NEUTRALS: Record<RampKey, Rgb> = {
+      tint: [255, 255, 255],
+      shade: [0, 0, 0],
+      tone: [128, 128, 128],
+    };
+
+    const colorInput = document.getElementById("mixer-color") as HTMLInputElement;
+    const colorSwatch = document.getElementById("mixer-color-swatch") as HTMLSpanElement;
+    const hexInput = document.getElementById("mixer-hex") as HTMLInputElement;
+    const hueSlider = document.getElementById("mixer-hue") as HTMLInputElement;
+    const hueValue = document.getElementById("mixer-hue-value") as HTMLSpanElement;
+    const hslInput = document.getElementById("mixer-hsl") as HTMLInputElement;
+    const rgbInput = document.getElementById("mixer-rgb") as HTMLInputElement;
+
+    const rampButtons = Array.from(root.querySelectorAll<HTMLButtonElement>("button[data-ramp]"));
+
+    function pickRandomColor(): { rgb: Rgb; sat: number; light: number } {
+      const h = Math.floor(Math.random() * 360);
+      const sat = 75 + Math.floor(Math.random() * 16);
+      const light = 46 + Math.floor(Math.random() * 11);
+      return { rgb: hslToRgb(h, sat, light), sat, light };
+    }
+
+    const initial = pickRandomColor();
+    let baseRgb: Rgb = initial.rgb;
+    let currentSat = initial.sat;
+    let currentLight = initial.light;
+
+    function normalizeHex(raw: string): string | null {
+      const cleaned = raw.trim().replace(/^#/, "");
+      if (/^[0-9a-fA-F]{6}$/.test(cleaned)) return `#${cleaned.toLowerCase()}`;
+      if (/^[0-9a-fA-F]{3}$/.test(cleaned)) {
+        const expanded = cleaned
+          .split("")
+          .map((c) => c + c)
+          .join("");
+        return `#${expanded.toLowerCase()}`;
+      }
+      return null;
+    }
+
+    function parseHsl(raw: string): [number, number, number] | null {
+      const match = raw
+        .trim()
+        .match(/^(?:hsl\(\s*)?(-?\d+(?:\.\d+)?)\s*(?:deg)?\s*[\s,]\s*(\d+(?:\.\d+)?)%?\s*[\s,]\s*(\d+(?:\.\d+)?)%?\s*\)?$/i);
+      if (!match) return null;
+      const hRaw = Number(match[1]);
+      const s = Number(match[2]);
+      const l = Number(match[3]);
+      if (s < 0 || s > 100 || l < 0 || l > 100) return null;
+      const h = ((Math.round(hRaw) % 360) + 360) % 360;
+      return [h, Math.round(s), Math.round(l)];
+    }
+
+    function parseRgb(raw: string): Rgb | null {
+      const match = raw
+        .trim()
+        .match(/^(?:rgb\(\s*)?(\d+)\s*[\s,]\s*(\d+)\s*[\s,]\s*(\d+)\s*\)?$/i);
+      if (!match) return null;
+      const values = [Number(match[1]), Number(match[2]), Number(match[3])];
+      if (values.some((v) => v < 0 || v > 255)) return null;
+      return [values[0], values[1], values[2]];
+    }
+
+    function hexToRgb(hex: string): Rgb {
+      const h = hex.slice(1);
+      return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    }
+
+    function rgbToHex([r, g, b]: Rgb): string {
+      return `#${[r, g, b].map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("")}`;
+    }
+
+    function rgbToHsl([r, g, b]: Rgb): [number, number, number] {
+      const rn = r / 255;
+      const gn = g / 255;
+      const bn = b / 255;
+      const max = Math.max(rn, gn, bn);
+      const min = Math.min(rn, gn, bn);
+      const l = (max + min) / 2;
+      if (max === min) return [0, 0, Math.round(l * 100)];
+      const d = max - min;
+      const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      let h = 0;
+      if (max === rn) h = (gn - bn) / d + (gn < bn ? 6 : 0);
+      else if (max === gn) h = (bn - rn) / d + 2;
+      else h = (rn - gn) / d + 4;
+      return [Math.round((h / 6) * 360), Math.round(s * 100), Math.round(l * 100)];
+    }
+
+    function hslToRgb(h: number, s: number, l: number): Rgb {
+      const sn = s / 100;
+      const ln = l / 100;
+      const k = (n: number) => (n + h / 30) % 12;
+      const a = sn * Math.min(ln, 1 - ln);
+      const f = (n: number) => ln - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+      return [Math.round(f(0) * 255), Math.round(f(8) * 255), Math.round(f(4) * 255)];
+    }
+
+    function mixRgb(base: Rgb, neutral: Rgb, pct: number): Rgb {
+      const t = pct / 100;
+      return [
+        Math.round(base[0] + (neutral[0] - base[0]) * t),
+        Math.round(base[1] + (neutral[1] - base[1]) * t),
+        Math.round(base[2] + (neutral[2] - base[2]) * t),
+      ];
+    }
+
+    function copyWithFeedback(hex: string, labelEl: HTMLElement, restoreText: string) {
+      navigator.clipboard?.writeText(hex);
+      labelEl.textContent = "copied";
+      window.setTimeout(() => {
+        labelEl.textContent = restoreText;
+      }, 900);
+    }
+
+    function render(skip?: "hex" | "hsl" | "rgb") {
+      const baseHex = rgbToHex(baseRgb);
+      const [h, s, l] = rgbToHsl(baseRgb);
+
+      colorInput.value = baseHex;
+      colorSwatch.style.backgroundColor = baseHex;
+      if (skip !== "hex") hexInput.value = baseHex;
+      if (skip !== "hsl") hslInput.value = `hsl(${h}deg ${s}% ${l}%)`;
+      if (skip !== "rgb") rgbInput.value = `rgb(${baseRgb[0]}, ${baseRgb[1]}, ${baseRgb[2]})`;
+      hueSlider.value = String(h);
+      hueValue.textContent = `${h}°`;
+
+      for (const btn of rampButtons) {
+        const key = btn.dataset.ramp as RampKey;
+        const step = Number(btn.dataset.step);
+        const mixedHex = rgbToHex(mixRgb(baseRgb, NEUTRALS[key], step));
+        const swatchEl = btn.querySelector<HTMLElement>("[data-swatch]");
+        const hexEl = btn.querySelector<HTMLElement>("[data-hex]");
+        if (swatchEl) swatchEl.style.backgroundColor = mixedHex;
+        if (hexEl) hexEl.textContent = mixedHex;
+        btn.dataset.copyValue = mixedHex;
+      }
+    }
+
+    function syncSlMetrics([, s, l]: [number, number, number]) {
+      if (s > 0) currentSat = s;
+      currentLight = l > 5 && l < 95 ? l : 53;
+    }
+
+    colorInput.addEventListener("input", () => {
+      baseRgb = hexToRgb(colorInput.value);
+      syncSlMetrics(rgbToHsl(baseRgb));
+      render();
+    });
+
+    hexInput.addEventListener("input", () => {
+      const valid = normalizeHex(hexInput.value);
+      if (!valid) return;
+      baseRgb = hexToRgb(valid);
+      syncSlMetrics(rgbToHsl(baseRgb));
+      render("hex");
+    });
+
+    hslInput.addEventListener("input", () => {
+      const parsed = parseHsl(hslInput.value);
+      if (!parsed) return;
+      const [h, s, l] = parsed;
+      baseRgb = hslToRgb(h, s, l);
+      syncSlMetrics([h, s, l]);
+      render("hsl");
+    });
+
+    rgbInput.addEventListener("input", () => {
+      const parsed = parseRgb(rgbInput.value);
+      if (!parsed) return;
+      baseRgb = parsed;
+      syncSlMetrics(rgbToHsl(baseRgb));
+      render("rgb");
+    });
+
+    for (const input of [hexInput, hslInput, rgbInput]) {
+      input.addEventListener("blur", () => {
+        render();
+      });
+    }
+
+    hueSlider.addEventListener("input", () => {
+      const h = Number(hueSlider.value);
+      const s = currentSat < 20 ? 80 : currentSat;
+      const l = currentLight < 15 || currentLight > 85 ? 52 : currentLight;
+      baseRgb = hslToRgb(h, s, l);
+      render();
+    });
+
+    for (const btn of rampButtons) {
+      const labelEl = btn.querySelector<HTMLElement>("[data-label]");
+      const step = Number(btn.dataset.step);
+      const defaultLabel = step === 0 ? "base" : `+${step}%`;
+      btn.addEventListener("click", () => {
+        const hex = btn.dataset.copyValue;
+        if (hex && labelEl) copyWithFeedback(hex, labelEl, defaultLabel);
+      });
+    }
+
+    render();
+  })();
+</script>
